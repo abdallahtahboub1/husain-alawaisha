@@ -10,107 +10,100 @@
       --green-main: #8b6718;
       --green-dark: #733007;
       --bg-light: #E6F4EA;
-      --text-secondary: #555;
-      --white: #fff;
+      --text-secondary: #555555;
+      --white: #FFFFFF;
     }
 
     * { box-sizing: border-box; }
 
     body {
+      font-family: 'Traditional Arabic', Tahoma, sans-serif;
+      background-color: var(--bg-light);
       margin: 0;
-      font-family: "Traditional Arabic", Tahoma, sans-serif;
-      background: var(--bg-light);
+      padding: 0;
+      direction: rtl;
+      color: var(--text-secondary);
       line-height: 1.9;
-      color: #222;
     }
 
+    header {
+      background-color: var(--green-main);
+      color: var(--white);
+      text-align: center;
+      padding: 100px 20px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    header h1 { font-size: 3em; margin: 0; }
+    header h2 { font-size: 2em; margin-top: 10px; font-weight: normal; }
+
     nav {
-      background: var(--white);
-      box-shadow: 0 3px 8px rgba(0,0,0,.12);
+      background-color: var(--white);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
       position: sticky;
       top: 0;
       z-index: 100;
+      border-radius: 0 0 10px 10px;
+      text-align: center;
     }
 
     nav ul {
-      list-style: none;
       display: flex;
       justify-content: center;
+      padding: 10px 0;
       margin: 0;
-      padding: 10px;
+      list-style: none;
     }
 
     nav ul li a {
-      padding: 12px 22px;
+      display: block;
+      padding: 12px 25px;
+      font-size: 1.1em;
       text-decoration: none;
       color: var(--text-secondary);
-      font-size: 1.1em;
-      border-radius: 6px;
-      transition: .3s;
+      border-radius: 5px;
+      transition: 0.3s;
     }
 
     nav ul li a:hover,
     nav ul li a.active {
-      background: var(--green-main);
-      color: #fff;
+      background-color: var(--green-main);
+      color: var(--white);
+      font-weight: bold;
     }
 
-    header {
-      background: var(--green-main);
-      color: #fff;
-      text-align: center;
-      padding: 80px 20px;
-      border-bottom-left-radius: 30px;
-      border-bottom-right-radius: 30px;
-    }
+    .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
 
-    header h2 {
-      margin: 0;
-      font-size: 2em;
-    }
-
-    header h3 {
-      margin-top: 10px;
-      font-size: 1.6em;
-      font-weight: normal;
-    }
-
-    .article-container {
+    .qa-panel {
       max-width: 900px;
-      margin: 40px auto;
-      background: #fff;
-      padding: 35px;
-      border-radius: 15px;
-      box-shadow: 0 5px 20px rgba(0,0,0,.1);
+      margin: 0 auto 30px;
+      background-color: #f9fefb;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.12);
     }
 
-    .article-container h1 {
-      text-align: center;
+    .qa-panel h2 {
       color: var(--green-dark);
-      margin-bottom: 20px;
-      font-size: 2.2em;
-    }
-
-    .article-container h2.section-title {
-      color: var(--green-dark);
-      font-size: 1.6em;
-      margin-top: 30px;
-      margin-bottom: 15px;
-      border-bottom: 2px solid var(--bg-light);
-      padding-bottom: 8px;
+      margin-top: 0;
+      margin-bottom: 18px;
+      font-size: 1.8em;
     }
 
     textarea {
       width: 100%;
-      min-height: 110px;
+      min-height: 120px;
       padding: 14px;
       border: 1px solid #ccc;
-      border-radius: 10px;
-      font-family: "Traditional Arabic", Tahoma, sans-serif;
+      border-radius: 12px;
+      font-family: 'Traditional Arabic', Tahoma, sans-serif;
       font-size: 1.2em;
-      resize: vertical;
-      margin-bottom: 12px;
       color: #222;
+      resize: vertical;
+      margin-bottom: 14px;
+      background: var(--white);
     }
 
     textarea:focus {
@@ -119,20 +112,23 @@
       box-shadow: 0 0 0 3px rgba(139, 103, 24, 0.15);
     }
 
-    button {
-      background: var(--green-main);
-      color: #fff;
+    .btn-main {
+      background-color: var(--green-main);
+      color: var(--white);
       border: none;
-      padding: 10px 28px;
-      border-radius: 8px;
-      font-family: "Traditional Arabic", Tahoma, sans-serif;
-      font-size: 1.2em;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-family: 'Traditional Arabic', Tahoma, sans-serif;
+      font-size: 1.15em;
+      font-weight: bold;
       cursor: pointer;
-      transition: .3s;
+      transition: 0.25s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
 
-    button:hover {
-      background: var(--green-dark);
+    .btn-main:hover {
+      background-color: var(--green-dark);
+      transform: translateY(-2px);
     }
 
     .notice {
@@ -142,72 +138,86 @@
       background: var(--bg-light);
       border-right: 4px solid var(--green-main);
       color: var(--green-dark);
-      border-radius: 6px;
-      font-size: 1.15em;
+      border-radius: 8px;
+      font-size: 1.1em;
     }
 
-    hr {
-      border: none;
-      height: 1px;
-      background: #ddd;
-      margin: 30px 0;
-    }
-
-    .qa-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
     }
 
     .qa-card {
-      background: #fafafa;
-      border: 1px solid #e5e5e5;
-      border-radius: 12px;
-      padding: 20px;
+      background-color: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+      transition: 0.3s;
+      padding: 22px;
+      border-top: 5px solid var(--green-main);
     }
 
-    .q-text {
-      font-weight: bold;
+    .qa-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    }
+
+    .q-title {
       color: var(--green-dark);
-      font-size: 1.25em;
-      margin-bottom: 10px;
+      font-size: 1.35em;
+      font-weight: bold;
+      margin-bottom: 12px;
     }
 
-    .a-box {
+    .a-text {
       background: var(--bg-light);
-      border-right: 4px solid var(--green-main);
-      padding: 14px 16px;
-      border-radius: 8px;
-      font-size: 1.2em;
+      padding: 14px;
+      border-radius: 10px;
       color: #222;
+      font-size: 1.15em;
+      border-right: 4px solid var(--green-main);
     }
 
     .empty {
+      grid-column: 1 / -1;
       text-align: center;
-      color: var(--text-secondary);
+      background: var(--white);
+      padding: 28px;
+      border-radius: 16px;
       font-size: 1.2em;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.08);
+    }
+
+    footer {
+      background-color: var(--white);
+      text-align: center;
       padding: 25px;
+      font-size: 1em;
+      color: var(--text-secondary);
+      margin-top: 40px;
+      border-top: 1px solid rgba(0,0,0,0.1);
     }
 
     @media (max-width: 480px) {
       body { line-height: 1.7; }
       header { padding: 45px 12px; }
-      header h2 { font-size: 1.4em; }
-      header h3 { font-size: 1.15em; }
+      header h1 { font-size: 1.4em; }
+      header h2 { font-size: 1.15em; }
       nav ul { flex-wrap: wrap; justify-content: center; padding: 6px; }
       nav ul li a { padding: 8px 12px; font-size: 0.95em; margin: 3px; }
-      .article-container { margin: 12px; padding: 18px; border-radius: 10px; }
-      .article-container h1 { font-size: 1.7em; margin-bottom: 15px; }
-      .q-text, .a-box, textarea { font-size: 1.05em; }
-      hr { margin: 22px 0; }
+      .qa-panel, .qa-card { margin: 12px; padding: 18px; border-radius: 12px; }
+      .qa-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 
 <body>
   <header>
-    <h2>ٱلْمَوْقِعُ ٱلرَّسْمِيُّ لِسَمَاحَةِ ٱلشَّيْخِ</h2>
-    <h3>د .حُسَين بن عُودَة العَوايشَة</h3>
+    <h1>ٱلْمَوْقِعُ ٱلرَّسْمِيُّ لِسَمَاحَةِ ٱلشَّيْخِ</h1>
+    <h2>د .حُسَين بن عُودَة العَوايشَة</h2>
   </header>
 
   <nav>
@@ -221,17 +231,24 @@
     </ul>
   </nav>
 
-  <div class="article-container">
-    <h1>اطرح سؤالك</h1>
-    <textarea id="questionInput" placeholder="اكتب سؤالك هنا..."></textarea>
-    <button onclick="sendQuestion()">إرسال السؤال</button>
-    <div id="notice" class="notice">تم إرسال سؤالك بنجاح! سيظهر في القائمة أدناه فور الإجابة عليه.</div>
+  <main class="container">
+    <section class="qa-panel">
+      <h2>اطرح سؤالك</h2>
+      <textarea id="questionInput" placeholder="اكتب سؤالك هنا..."></textarea>
+      <button class="btn-main" onclick="sendQuestion()">إرسال السؤال</button>
+      <div id="notice" class="notice">تم إرسال سؤالك بنجاح! سيظهر هنا فور الإجابة عليه.</div>
+    </section>
 
-    <hr>
+    <div class="qa-panel" style="background: transparent; box-shadow: none; padding: 0 0 10px;">
+      <h2 style="margin: 0;">الأسئلة المُجاب عنها</h2>
+    </div>
 
-    <h2 class="section-title">الأسئلة المُجاب عنها</h2>
-    <div id="qaList" class="qa-list"></div>
-  </div>
+    <section id="qaList" class="qa-grid"></section>
+  </main>
+
+  <footer>
+    <p>جميع الحقوق محفوظة © 2025</p>
+  </footer>
 
   <script>
     const STORAGE_KEY = 'site_qa_data';
@@ -265,7 +282,6 @@
 
     function render() {
       const list = document.getElementById('qaList');
-      // يعرض فقط الأسئلة التي لها جواب
       const answeredData = getData().filter(item => item.answer && item.answer.trim() !== '');
 
       if (answeredData.length === 0) {
@@ -274,10 +290,10 @@
       }
 
       list.innerHTML = answeredData.map(item => `
-        <div class="qa-card">
-          <div class="q-text">السؤال: ${escapeHtml(item.question)}</div>
-          <div class="a-box"><strong>الجواب:</strong> ${escapeHtml(item.answer)}</div>
-        </div>
+        <article class="qa-card">
+          <div class="q-title">السؤال: ${escapeHtml(item.question)}</div>
+          <div class="a-text"><strong>الجواب:</strong> ${escapeHtml(item.answer)}</div>
+        </article>
       `).join('');
     }
 
