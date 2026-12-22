@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>سؤال وجواب - د. حسين بن عودة العوايشة</title>
+
+  <style>
+    :root {
+      --green-main: #8b6718;
+      --green-dark: #733007;
+      --bg-light: #E6F4EA;
+      --text-secondary: #555;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Traditional Arabic", Tahoma, sans-serif;
+      background: var(--bg-light);
+      line-height: 1.9;
+      color: #222;
+    }
+
+    nav {
+      background: var(--white);
+      box-shadow: 0 3px 8px rgba(0,0,0,.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 10px;
+    }
+
+    nav ul li a {
+      padding: 12px 22px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 1.1em;
+      border-radius: 6px;
+      transition: .3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: var(--green-main);
+      color: #fff;
+    }
+
+    header {
+      background: var(--green-main);
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+    }
+
+    header h2 {
+      margin: 0;
+      font-size: 2em;
+    }
+
+    header h3 {
+      margin-top: 10px;
+      font-size: 1.6em;
+      font-weight: normal;
+    }
+
+    .article-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.1);
+    }
+
+    .article-container h1 {
+      text-align: center;
+      color: var(--green-dark);
+      margin-bottom: 20px;
+      font-size: 2.2em;
+    }
+
+    .article-container h2.section-title {
+      color: var(--green-dark);
+      font-size: 1.6em;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid var(--bg-light);
+      padding-bottom: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-family: "Traditional Arabic", Tahoma, sans-serif;
+      font-size: 1.2em;
+      resize: vertical;
+      margin-bottom: 12px;
+      color: #222;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--green-main);
+      box-shadow: 0 0 0 3px rgba(139, 103, 24, 0.15);
+    }
+
+    button {
+      background: var(--green-main);
+      color: #fff;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 8px;
+      font-family: "Traditional Arabic", Tahoma, sans-serif;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    button:hover {
+      background: var(--green-dark);
+    }
+
+    .notice {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: var(--bg-light);
+      border-right: 4px solid var(--green-main);
+      color: var(--green-dark);
+      border-radius: 6px;
+      font-size: 1.15em;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: #ddd;
+      margin: 30px 0;
+    }
+
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .qa-card {
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .q-text {
+      font-weight: bold;
+      color: var(--green-dark);
+      font-size: 1.25em;
+      margin-bottom: 10px;
+    }
+
+    .a-box {
+      background: var(--bg-light);
+      border-right: 4px solid var(--green-main);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 1.2em;
+      color: #222;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 1.2em;
+      padding: 25px;
+    }
+
+    @media (max-width: 480px) {
+      body { line-height: 1.7; }
+      header { padding: 45px 12px; }
+      header h2 { font-size: 1.4em; }
+      header h3 { font-size: 1.15em; }
+      nav ul { flex-wrap: wrap; justify-content: center; padding: 6px; }
+      nav ul li a { padding: 8px 12px; font-size: 0.95em; margin: 3px; }
+      .article-container { margin: 12px; padding: 18px; border-radius: 10px; }
+      .article-container h1 { font-size: 1.7em; margin-bottom: 15px; }
+      .q-text, .a-box, textarea { font-size: 1.05em; }
+      hr { margin: 22px 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h2>ٱلْمَوْقِعُ ٱلرَّسْمِيُّ لِسَمَاحَةِ ٱلشَّيْخِ</h2>
+    <h3>د .حُسَين بن عُودَة العَوايشَة</h3>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html?tab=home">الرئيسية</a></li>
+      <li><a href="index.html?tab=books">الكتب</a></li>
+      <li><a href="index.html?tab=articles">المقالات</a></li>
+      <li><a href="index.html?tab=fatwa" class="active">سؤال وجواب</a></li>
+      <li><a href="index.html?tab=dars">محاضرات</a></li>
+      <li><a href="index.html?tab=social">مواقع التواصل</a></li>
+    </ul>
+  </nav>
+
+  <div class="article-container">
+    <h1>اطرح سؤالك</h1>
+    <textarea id="questionInput" placeholder="اكتب سؤالك هنا..."></textarea>
+    <button onclick="sendQuestion()">إرسال السؤال</button>
+    <div id="notice" class="notice">تم إرسال سؤالك بنجاح! سيظهر في القائمة أدناه فور الإجابة عليه.</div>
+
+    <hr>
+
+    <h2 class="section-title">الأسئلة المُجاب عنها</h2>
+    <div id="qaList" class="qa-list"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'site_qa_data';
+
+    function getData() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    function sendQuestion() {
+      const input = document.getElementById('questionInput');
+      const notice = document.getElementById('notice');
+      const text = input.value.trim();
+      if (!text) return alert('الرجاء كتابة السؤال أولاً');
+
+      const data = getData();
+      data.unshift({
+        id: Date.now(),
+        question: text,
+        answer: '',
+        createdAt: new Date().toLocaleString('ar-JO')
+      });
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      input.value = '';
+
+      notice.style.display = 'block';
+      setTimeout(() => { notice.style.display = 'none'; }, 3500);
+
+      render();
+    }
+
+    function render() {
+      const list = document.getElementById('qaList');
+      // يعرض فقط الأسئلة التي لها جواب
+      const answeredData = getData().filter(item => item.answer && item.answer.trim() !== '');
+
+      if (answeredData.length === 0) {
+        list.innerHTML = '<div class="empty">لا توجد أسئلة مُجاب عنها حالياً.</div>';
+        return;
+      }
+
+      list.innerHTML = answeredData.map(item => `
+        <div class="qa-card">
+          <div class="q-text">السؤال: ${escapeHtml(item.question)}</div>
+          <div class="a-box"><strong>الجواب:</strong> ${escapeHtml(item.answer)}</div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    window.addEventListener('storage', render);
+    render();
+  </script>
+</body>
+</html>
