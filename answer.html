@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>إدارة الأسئلة الواردة - د. حسين بن عودة العوايشة</title>
+
+  <style>
+    :root {
+      --green-main: #8b6718;
+      --green-dark: #733007;
+      --bg-light: #E6F4EA;
+      --text-secondary: #555;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Traditional Arabic", Tahoma, sans-serif;
+      background: var(--bg-light);
+      line-height: 1.9;
+      color: #222;
+    }
+
+    header {
+      background: var(--green-main);
+      color: #fff;
+      text-align: center;
+      padding: 50px 20px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+    }
+
+    header h2 { margin: 0; font-size: 1.9em; }
+    header h3 { margin-top: 8px; font-size: 1.4em; font-weight: normal; }
+
+    .article-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.1);
+    }
+
+    .article-container h1 {
+      text-align: center;
+      color: var(--green-dark);
+      margin-bottom: 25px;
+      font-size: 2.1em;
+    }
+
+    .list { display: flex; flex-direction: column; gap: 20px; }
+
+    .card {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-right: 4px solid var(--green-main);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .meta { font-size: 0.95em; color: var(--text-secondary); margin-bottom: 6px; }
+    .q-text { font-weight: bold; color: var(--green-dark); font-size: 1.25em; margin-bottom: 12px; }
+
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: "Traditional Arabic", Tahoma, sans-serif;
+      font-size: 1.15em;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: var(--green-main);
+      color: #fff;
+      border: none;
+      padding: 8px 22px;
+      border-radius: 8px;
+      font-family: "Traditional Arabic", Tahoma, sans-serif;
+      font-size: 1.15em;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--green-dark); }
+    .empty { text-align: center; color: var(--text-secondary); font-size: 1.2em; padding: 25px; }
+
+    @media (max-width: 480px) {
+      .article-container { margin: 12px; padding: 18px; }
+      header { padding: 35px 12px; }
+      header h2 { font-size: 1.4em; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h2>ٱلْمَوْقِعُ ٱلرَّسْمِيُّ لِسَمَاحَةِ ٱلشَّيْخِ</h2>
+    <h3>لوحة الإجابة على الأسئلة الواردة</h3>
+  </header>
+
+  <div class="article-container">
+    <h1>الأسئلة الواردة</h1>
+    <div id="questionsList" class="list"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'site_qa_data';
+
+    function getData() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    function saveAnswer(id) {
+      const textarea = document.getElementById(`ans-${id}`);
+      const answerText = textarea.value.trim();
+      const data = getData();
+      const item = data.find(q => q.id === id);
+
+      if (item) {
+        item.answer = answerText;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        alert('تم حفظ الجواب وسيظهر في صفحة السائل!');
+        render();
+      }
+    }
+
+    function render() {
+      const list = document.getElementById('questionsList');
+      const data = getData();
+
+      if (data.length === 0) {
+        list.innerHTML = '<div class="empty">لا توجد أسئلة واردة حالياً.</div>';
+        return;
+      }
+
+      list.innerHTML = data.map(item => `
+        <div class="card">
+          <div class="meta">${item.createdAt || ''}</div>
+          <div class="q-text">${escapeHtml(item.question)}</div>
+          <textarea id="ans-${item.id}" placeholder="اكتب الجواب هنا...">${escapeHtml(item.answer || '')}</textarea>
+          <button onclick="saveAnswer(${item.id})">حفظ الجواب</button>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    window.addEventListener('storage', render);
+    render();
+  </script>
+</body>
+</html>
